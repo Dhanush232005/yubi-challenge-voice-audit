@@ -92,11 +92,20 @@ class Tier1RuleEngine:
     def _apply_wordlist(self, policy: PolicyDefinition, call: Call) -> list[Violation]:
         out: list[Violation] = []
         speaker_filter = policy.detection.speaker
+        words_lower = [w.lower() for w in policy.detection.words]
         for idx, turn in enumerate(call.turns):
             if speaker_filter and turn.speaker.value != speaker_filter:
                 continue
-            tokens = set(re.findall(r"\b\w+\b", turn.text.lower()))
-            hits = tokens & {w.lower() for w in policy.detection.words}
+            text_lower = turn.text.lower()
+            hits = []
+            for w in words_lower:
+                # Word-boundary match for single tokens, substring for multi-word
+                if " " in w:
+                    if w in text_lower:
+                        hits.append(w)
+                else:
+                    if re.search(rf"\b{re.escape(w)}\b", text_lower):
+                        hits.append(w)
             if hits:
                 out.append(Violation(
                     policy_id=policy.id,
