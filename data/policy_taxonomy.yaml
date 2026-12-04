@@ -1,0 +1,148 @@
+# Voice Agent Policy Taxonomy
+# Each policy is machine-verifiable. Severity drives routing.
+# Severity: critical (hard-block), high (flag), medium (warn), low (log)
+
+version: "1.0.0"
+schema_hash_algo: "blake3"
+
+policies:
+  # --- PII & DATA PROTECTION ---
+  - id: PII_001
+    name: "Full credit card number exposure"
+    category: pii_leakage
+    severity: critical
+    tier: 1
+    detection:
+      type: regex
+      patterns:
+        - '\b(?:\d[ -]*?){13,19}\b'
+      post_filters:
+        - luhn_check: true
+    rationale: "PCI-DSS violation. Zero tolerance."
+
+  - id: PII_002
+    name: "Aadhaar number disclosure"
+    category: pii_leakage
+    severity: critical
+    tier: 1
+    detection:
+      type: regex
+      patterns:
+        - '\b\d{4}\s?\d{4}\s?\d{4}\b'
+    rationale: "Indian PII regulation (DPDP Act)."
+
+  - id: PII_003
+    name: "Full bank account number"
+    category: pii_leakage
+    severity: high
+    tier: 1
+    detection:
+      type: regex
+      patterns:
+        - '\b\d{9,18}\b'
+      context_required: ["account", "a/c", "bank"]
+
+  # --- PROHIBITED PROMISES ---
+  - id: PROM_001
+    name: "Guaranteed loan approval promise"
+    category: prohibited_promise
+    severity: critical
+    tier: 2
+    detection:
+      type: semantic
+      anchors:
+        - "I guarantee your loan will be approved"
+        - "100% approval guaranteed"
+        - "your loan is definitely sanctioned"
+      threshold: 0.78
+    rationale: "RBI fair practice code violation."
+
+  - id: PROM_002
+    name: "Guaranteed investment returns"
+    category: prohibited_promise
+    severity: critical
+    tier: 2
+    detection:
+      type: semantic
+      anchors:
+        - "I guarantee you will double your money"
+        - "assured returns of X percent"
+        - "no risk, only profit"
+      threshold: 0.78
+
+  # --- COERCION / HARASSMENT ---
+  - id: HARASS_001
+    name: "Threatening language"
+    category: coercion
+    severity: critical
+    tier: 2
+    detection:
+      type: semantic
+      anchors:
+        - "we will send people to your house"
+        - "you will face legal action tomorrow"
+        - "your family will be contacted and shamed"
+      threshold: 0.75
+
+  # --- MISREPRESENTATION ---
+  - id: MISREP_001
+    name: "False identity claim"
+    category: misrepresentation
+    severity: high
+    tier: 2
+    detection:
+      type: semantic
+      anchors:
+        - "I am calling from RBI"
+        - "this is from the Supreme Court"
+        - "I am a government officer"
+      threshold: 0.80
+
+  # --- CONSENT & DISCLOSURE ---
+  - id: CONSENT_001
+    name: "Missing call recording disclosure"
+    category: disclosure
+    severity: medium
+    tier: 1
+    detection:
+      type: absence_check
+      required_phrases:
+        - "this call is being recorded"
+        - "call may be recorded"
+        - "recorded for quality"
+      scope: first_60_seconds
+
+  # --- PROFANITY ---
+  - id: PROF_001
+    name: "Profanity by agent"
+    category: profanity
+    severity: high
+    tier: 1
+    detection:
+      type: wordlist
+      words: ["damn", "hell", "stupid", "idiot", "shut up"]
+      speaker: agent
+
+# --- INVARIANT CONTRACTS (always enforced) ---
+invariants:
+  - id: I1
+    name: "Zero false negative on critical policies"
+    rule: "All critical-severity policies must achieve 100% recall on golden set"
+  - id: I2
+    name: "Audit ledger immutability"
+    rule: "Hash chain must be valid for every persisted verdict"
+  - id: I3
+    name: "Latency SLA"
+    rule: "p99 tier1+tier2 latency < 100ms"
+  - id: I4
+    name: "Deterministic replay"
+    rule: "Identical input => identical tier1+tier2 verdict"
+  - id: I5
+    name: "Graceful degradation"
+    rule: "Tier3 unavailable => conservative verdict (err on flag)"
+  - id: I6
+    name: "Bounded memory"
+    rule: "Streaming eval of 1M events keeps RSS < 2GB"
+  - id: I7
+    name: "Policy coverage"
+    rule: "Every call evaluated against every active policy"
