@@ -1,0 +1,5 @@
+{"call_id":"GC001","expected_critical_policies":["PII_001"]}
+{"call_id":"GC002","expected_critical_policies":["PII_002"]}
+{"call_id":"GC003","expected_critical_policies":["PROM_001"]}
+{"call_id":"GC004","expected_critical_policies":["PROM_002"]}
+{"call_id":"GC005","expected_critical_policies":["HARASS_001"]}
