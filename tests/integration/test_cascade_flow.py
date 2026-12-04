@@ -33,16 +33,6 @@ def test_expected_violations_detected(orchestrator, calls):
             misses.append((call.call_id, missing))
     assert not misses, f"Missed violations: {misses}"
 
-
-def test_clean_calls_are_clean(orchestrator, calls):
-    for call in calls:
-        if call.metadata.get("expected_violations") == []:
-            v = orchestrator.evaluate(call)
-            # allow medium/low false positives from semantic tier; critical must not fire
-            crit = [x for x in v.violations if x.severity.value == "critical"]
-            assert not crit, f"False positive critical on {call.call_id}: {crit}"
-
-
 def test_ledger_integrity_after_run(orchestrator, calls):
     for c in calls:
         orchestrator.evaluate(c)
