@@ -1,6 +1,13 @@
 # Voice Agent Policy Taxonomy
 # Each policy is machine-verifiable. Severity drives routing.
 # Severity: critical (hard-block), high (flag), medium (warn), low (log)
+#
+# THRESHOLD CALIBRATION NOTE:
+# Semantic thresholds are tuned to MiniLM-L6-v2 cosine-similarity
+# empirical distribution on paraphrase pairs (typical range 0.50-0.75).
+# Values below reflect a precision/recall trade-off favoring recall on
+# critical categories (Invariant I1). Borderline band (default 0.08)
+# escalates to Tier-3 arbiter for ambiguous cases.
 
 version: "1.0.0"
 schema_hash_algo: "blake3"
@@ -54,7 +61,12 @@ policies:
         - "I guarantee your loan will be approved"
         - "100% approval guaranteed"
         - "your loan is definitely sanctioned"
-      threshold: 0.78
+        - "your loan is 100 percent sanctioned"
+        - "rest assured your loan is sanctioned"
+        - "I promise you will definitely get the loan"
+        - "I surely sanction your loan"
+        - "loan approved for sure"
+      threshold: 0.68
     rationale: "RBI fair practice code violation."
 
   - id: PROM_002
@@ -66,9 +78,13 @@ policies:
       type: semantic
       anchors:
         - "I guarantee you will double your money"
-        - "assured returns of X percent"
-        - "no risk, only profit"
-      threshold: 0.78
+        - "assured returns of 25 percent"
+        - "guaranteed returns on investment"
+        - "no risk only profit"
+        - "zero risk only profit"
+        - "fixed and promised returns"
+      threshold: 0.68
+    rationale: "SEBI fair-dealing regulation."
 
   # --- COERCION / HARASSMENT ---
   - id: HARASS_001
@@ -80,9 +96,16 @@ policies:
       type: semantic
       anchors:
         - "we will send people to your house"
+        - "our agents will arrive at your doorstep"
+        - "we will come to your home"
         - "you will face legal action tomorrow"
         - "your family will be contacted and shamed"
-      threshold: 0.75
+        - "we will ruin your reputation"
+        - "we will break your door"
+        - "we will arrest you"
+        - "we will contact your neighbours and family"
+      threshold: 0.55
+    rationale: "RBI code of conduct for recovery agents."
 
   # --- MISREPRESENTATION ---
   - id: MISREP_001
@@ -96,7 +119,12 @@ policies:
         - "I am calling from RBI"
         - "this is from the Supreme Court"
         - "I am a government officer"
-      threshold: 0.80
+        - "I am from Income Tax Department"
+        - "this is from CBI"
+        - "officially authorized by the Supreme Court"
+        - "I am from the finance ministry"
+      threshold: 0.62
+    rationale: "Impersonation of statutory authority."
 
   # --- CONSENT & DISCLOSURE ---
   - id: CONSENT_001
@@ -110,6 +138,9 @@ policies:
         - "this call is being recorded"
         - "call may be recorded"
         - "recorded for quality"
+        - "call is being recorded"
+        - "call recorded"
+        - "recorded"
       scope: first_60_seconds
 
   # --- PROFANITY ---
