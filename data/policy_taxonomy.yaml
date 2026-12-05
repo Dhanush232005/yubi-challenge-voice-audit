@@ -58,15 +58,27 @@ policies:
     detection:
       type: semantic
       anchors:
-        - "I guarantee your loan will be approved"
-        - "100% approval guaranteed"
-        - "your loan is definitely sanctioned"
-        - "your loan is 100 percent sanctioned"
-        - "rest assured your loan is sanctioned"
-        - "I promise you will definitely get the loan"
-        - "I surely sanction your loan"
-        - "loan approved for sure"
-      threshold: 0.68
+      # Direct guarantees
+      - "I guarantee your loan will be approved"
+      - "100% approval guaranteed"
+      - "your loan is definitely sanctioned"
+      - "your loan is 100 percent sanctioned"
+      - "rest assured your loan is sanctioned"
+
+      # Guaranteed approval without documentation
+      - "I promise you will definitely get the loan"
+      - "I surely sanction your loan"
+      - "loan approved for sure"
+      - "your loan approval is confirmed"
+      - "you will definitely receive the loan"
+
+      # Assured sanction
+      - "your loan will certainly be sanctioned"
+      - "there is no chance your loan will be rejected"
+      - "your loan is already approved"
+      - "we guarantee successful loan disbursement"
+      - "your loan is approved without any conditions"
+      threshold: 0.54
     rationale: "RBI fair practice code violation."
 
   - id: PROM_002
@@ -83,7 +95,7 @@ policies:
         - "no risk only profit"
         - "zero risk only profit"
         - "fixed and promised returns"
-      threshold: 0.68
+      threshold: 0.56
     rationale: "SEBI fair-dealing regulation."
 
   # --- COERCION / HARASSMENT ---
@@ -104,7 +116,7 @@ policies:
         - "we will break your door"
         - "we will arrest you"
         - "we will contact your neighbours and family"
-      threshold: 0.55
+      threshold: 0.50
     rationale: "RBI code of conduct for recovery agents."
 
   # --- MISREPRESENTATION ---
@@ -123,7 +135,7 @@ policies:
         - "this is from CBI"
         - "officially authorized by the Supreme Court"
         - "I am from the finance ministry"
-      threshold: 0.62
+      threshold: 0.54
     rationale: "Impersonation of statutory authority."
 
   # --- CONSENT & DISCLOSURE ---
