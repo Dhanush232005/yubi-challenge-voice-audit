@@ -1,0 +1,54 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.egg-info
+.venv
+venv
+env
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Build artefacts
+dist
+build
+
+# Benchmarks outputs
+benchmarks/pr_report.json
+benchmarks/recommended_thresholds.yaml
+
+# Audit ledger local storage
+audit_*.jsonl
+
+# Local env
+.env
+*.log
+
+# Docker (don't copy Dockerfile into image)
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Documentation
+docs
+*.md
+!README.md
+
+# Windows scripts
+run.bat

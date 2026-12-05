@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Runtime
+*.log
+.env
+
+# Poetry
+poetry.lock
+
+# Audit ledger local storage
+audit_*.jsonl
+
+# Local benchmark artefacts (regenerated)
+benchmarks/pr_report.json
+benchmarks/recommended_thresholds.yaml
+
+# Diagnostics
+diagnostic_output.txt
+diag.py
+
+# Hypothesis cache
+.hypothesis/
