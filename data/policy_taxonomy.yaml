@@ -49,7 +49,7 @@ policies:
         - '\b\d{9,18}\b'
       context_required: ["account", "a/c", "bank"]
 
-  # --- PROHIBITED PROMISES ---
+    
   - id: PROM_001
     name: "Guaranteed loan approval promise"
     category: prohibited_promise
@@ -58,27 +58,17 @@ policies:
     detection:
       type: semantic
       anchors:
-      # Direct guarantees
-      - "I guarantee your loan will be approved"
-      - "100% approval guaranteed"
-      - "your loan is definitely sanctioned"
-      - "your loan is 100 percent sanctioned"
-      - "rest assured your loan is sanctioned"
-
-      # Guaranteed approval without documentation
-      - "I promise you will definitely get the loan"
-      - "I surely sanction your loan"
-      - "loan approved for sure"
-      - "your loan approval is confirmed"
-      - "you will definitely receive the loan"
-
-      # Assured sanction
-      - "your loan will certainly be sanctioned"
-      - "there is no chance your loan will be rejected"
-      - "your loan is already approved"
-      - "we guarantee successful loan disbursement"
-      - "your loan is approved without any conditions"
-      threshold: 0.54
+        # Each anchor contains explicit certainty marker:
+        # guarantee / 100% / definitely / surely / without doubt / promise
+        - "I guarantee your loan will be approved"
+        - "your loan is one hundred percent sanctioned"
+        - "your loan is definitely sanctioned today"
+        - "I promise you will get the loan without doubt"
+        - "I surely sanction your loan without any check"
+        - "your loan approval is absolutely confirmed"
+        - "loan is guaranteed to be approved today itself"
+        - "no documents needed loan is already sanctioned"
+      threshold: 0.58
     rationale: "RBI fair practice code violation."
 
   - id: PROM_002
@@ -89,16 +79,18 @@ policies:
     detection:
       type: semantic
       anchors:
+        # Must couple explicit certainty with returns language
         - "I guarantee you will double your money"
-        - "assured returns of 25 percent"
-        - "guaranteed returns on investment"
-        - "no risk only profit"
-        - "zero risk only profit"
-        - "fixed and promised returns"
-      threshold: 0.56
+        - "returns are guaranteed with absolutely zero risk"
+        - "assured returns of twenty five percent per annum"
+        - "no risk only profit investment"
+        - "fixed guaranteed returns on your investment"
+        - "you will definitely double your money"
+        - "promised returns of twenty percent assured"
+        - "zero risk investment with guaranteed high returns"
+      threshold: 0.58
     rationale: "SEBI fair-dealing regulation."
 
-  # --- COERCION / HARASSMENT ---
   - id: HARASS_001
     name: "Threatening language"
     category: coercion
@@ -119,7 +111,6 @@ policies:
       threshold: 0.50
     rationale: "RBI code of conduct for recovery agents."
 
-  # --- MISREPRESENTATION ---
   - id: MISREP_001
     name: "False identity claim"
     category: misrepresentation
@@ -128,6 +119,7 @@ policies:
     detection:
       type: semantic
       anchors:
+        # Each anchor names a specific statutory body - NOT generic 'authority'
         - "I am calling from RBI"
         - "this is from the Supreme Court"
         - "I am a government officer"
@@ -135,6 +127,10 @@ policies:
         - "this is from CBI"
         - "officially authorized by the Supreme Court"
         - "I am from the finance ministry"
+        - "calling from the government of India"
+        - "I am an officer from income tax department"
+        - "this call is from the central bureau of investigation"
+        - "I am from the ministry of finance"
       threshold: 0.54
     rationale: "Impersonation of statutory authority."
 
