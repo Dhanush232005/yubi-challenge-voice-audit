@@ -1,0 +1,16 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+pydantic==2.8.2
+pyyaml==6.0.2
+uvicorn==0.30.6
+numpy==1.26.4
+blake3==1.0.4
+orjson==3.10.7
+rich==13.8.1
+typer==0.15.0
+regex==2024.7.24
+torch==2.2.2
+sentence-transformers==3.0.1
+pytest==8.3.2
+pytest-asyncio==0.24.0
+hypothesis==6.112.1
