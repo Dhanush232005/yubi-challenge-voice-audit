@@ -7,8 +7,7 @@ Yubi Voice Agent Audit Framework
 🚀 One-Command Execution
 Option A — Docker (recommended, zero local setup)
 ```bash
-docker build -t yubi-voice-audit .
-docker run --rm yubi-voice-audit
+docker build -t yubi-voice-audit . && docker run --rm yubi-voice-audit
 ```
 Option B — Windows (no make/poetry needed)
 ```powershell
@@ -19,7 +18,7 @@ Option C — Local (requires Poetry)
 poetry install
 poetry run python -m src.api.cli run-demo
 ```
-Expected runtime: < 12 minutes end-to-end (including container build).
+Expected runtime: < 4 minutes end-to-end (including container build).
 The demo loads 50 sample calls, runs the full 3-tier cascade, verifies all invariants, and prints a verdict + invariant report.
 ---
 🗂️ Repository Compliance
